@@ -49,6 +49,7 @@ class ModelePharma:
     
     def getDeterminant(self):                    #   DEterminant
         self.detA = np.linalg.det(self.A)
+        return self.detA
 
     # avoir les valeurs propres sous forme de vecteur -> donc le spectre
     def getValeurs_propres(self): 
