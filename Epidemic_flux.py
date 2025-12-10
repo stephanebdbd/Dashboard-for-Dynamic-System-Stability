@@ -148,7 +148,41 @@ class EpidemicModel:
         return self.point_eq_stability
             
 
+    
+    def showData(self):
+       print("matrice:",self.matriceA)
+       print(' ')
+       print("trace:",self.getTrace())
+       print(' ')
+       print("det:",self.getDeterminant() )
+       print('')
+       print('spectre:', self.getValeurs_propres())
+       print('')
+       print('vect propre:', self.getVecteurs_propres() )
+       print('')
+       print('stability:', self.get_stability())
+       print('')
+       print("point d'eq stability:", self.get_PointEquilibre_stability() )
 
+
+
+
+
+
+
+
+if __name__ == "__main__":
+
+    disparition_v1 = float(input("disparition ville 1:  "))
+    disparition_v2 = float(input("disparition ville 2:  "))
+    importation_v2_vers_v1 = float(input("importattion ville2 vers ville 1:  "))
+    importation_v1_vers_v2 = float(input("importation ville 1 vers 2:  "))
+
+
+
+    ModelEpi = EpidemicModel(disparition_v1, disparition_v2, importation_v2_vers_v1, importation_v1_vers_v2)
+
+    ModelEpi.showData()
 
 
        
