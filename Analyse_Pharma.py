@@ -31,16 +31,56 @@ class ModelePharma:
         self.const_elimination_comp1  = const_elimination_comp1                       #elimination depuis le comp1 (sang)
 
         #coeff dans A
-        self.matriceA = np.array([ - ( const_transfert_comp1_vers_comp2 + const_elimination_comp1 ) , const_transfert_comp2_vers_comp1 ],
-                                 [const_transfert_comp1_vers_comp2, - const_transfert_comp2_vers_comp1 ])
+        self.matriceA = np.array([
+                                    [-(const_transfert_comp1_vers_comp2 + const_elimination_comp1), const_transfert_comp2_vers_comp1],
+                                    [ const_transfert_comp1_vers_comp2,                           -const_transfert_comp2_vers_comp1 ]
+                                ])
+
+        self.update_matrice()
+
+
+
+    def update_matrice(self):
+        self.matriceA = np.array([
+            [-(self.const_transfert_comp1_vers_comp2 + self.const_elimination_comp1), 
+            self.const_transfert_comp2_vers_comp1],
+            [ self.const_transfert_comp1_vers_comp2, 
+            -self.const_transfert_comp2_vers_comp1 ]
+        ])
+
+
         
+    def get_matriceA(self):
+        return self.matriceA
 
-        #les coeffs 
-        self.A_00 = self.matriceA[0, 0]
-        self.A_01 = self.matriceA[0, 1]
-        self.A_10 = self.matriceA[1, 0]
-        self.A_11 = self.matriceA[1, 1]
 
+    def get_const_transfert_comp1_vers_comp2(self):
+        return self.const_transfert_comp1_vers_comp2
+    
+    def get_const_transfert_comp2_vers_comp1(self):
+        return self.const_transfert_comp2_vers_comp1
+    
+    def get_const_elimination_comp1(self):
+        return self.const_elimination_comp1
+    
+
+    # -------- SETTERS POUR MODIF LES DONNEES--------------------
+
+    def set_const_transfert_comp1_vers_comp2(self, new_value):
+        self.const_transfert_comp1_vers_comp2 = new_value
+        self.update_matrice()
+
+    def set_const_transfert_comp2_vers_comp1(self, new_value):
+        self.const_transfert_comp2_vers_comp1 = new_value
+        self.update_matrice()
+
+    def set_const_elimination_comp1(self, new_value):
+        self.const_elimination_comp1 = new_value
+        self.update_matrice()
+    
+
+
+    #------------- Calcul des propriétés des matrices ---------------
         
 
     def getTrace(self):                           # trace
@@ -64,20 +104,21 @@ class ModelePharma:
 
     # pour verif  statbilité du systeme
     def get_stability(self):
-        self.stability = "INSTABLE"
         
-        if self.traceA < 0  and self.detA > 0 :
-            self.stability = "STABLE"
+        traceA = np.trace(self.matriceA)
+        detA = np.linalg.det(self.matriceA)
         
-
-        return self.stability
+        if traceA < 0  and detA > 0 :
+            return "STABLE"
+        
+        return "INSTABLE"
     
 
     #pour verif stabilite du point d'EQui
     def get_PointEquilibre_stability(self):
         self.point_eq_stability = None
 
-        lambda_1 , lambda_2 = self.valeurs_propres 
+        lambda_1 , lambda_2 = np.linalg.eigvals(self.matriceA)    #clacul val propre
 
         if lambda_1 < 0  and lambda_2 < 0:
             self.point_eq_stability = "NOEUD STABLE"
@@ -85,7 +126,7 @@ class ModelePharma:
         elif lambda_1 > 0  and lambda_2 > 0:
             self.point_eq_stability = "NOEUD INSTABLE"
 
-        elif (lambda_1 * lambda_2) > 0: 
+        elif (lambda_1 * lambda_2) < 0: 
             self.point_eq_stability = "INSTABLE -> POINT SELLE"
 
         return self.point_eq_stability
