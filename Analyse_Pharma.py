@@ -48,7 +48,7 @@ class ModelePharma:
         return self.traceA
     
     def getDeterminant(self):                    #   DEterminant
-        self.detA = np.linalg.det(self.A)
+        self.detA = np.linalg.det(self.matriceA)
         return self.detA
 
     # avoir les valeurs propres sous forme de vecteur -> donc le spectre
