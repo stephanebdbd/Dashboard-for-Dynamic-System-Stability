@@ -1,6 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
-
 
 """
 scenario concret :  -- Modèle à deux compartiments --
@@ -25,6 +23,7 @@ x'2 =  cst_transf_c1_c2 . x1  -  cst_transf_c2_c1 . x2
 class ModelePharma:
 
     def __init__(self, const_transfert_comp1_vers_comp2: float, const_transfert_comp2_vers_comp1: float, const_elimination_comp1: float):
+        self.initial_conditions = [1.0, 1.0]
         
         self.const_transfert_comp1_vers_comp2 =  const_transfert_comp1_vers_comp2    #cste transfert compartiment 1 vers 2
         self.const_transfert_comp2_vers_comp1 = const_transfert_comp2_vers_comp1      # 2 vers 1
@@ -50,6 +49,15 @@ class ModelePharma:
 
 
         
+    def get_matrix(self):
+        return self.matriceA
+
+    def get_initial_conditions(self):
+        return self.initial_conditions
+
+    def set_initial_conditions(self, conditions):
+        self.initial_conditions = conditions
+
     def get_matriceA(self):
         return self.matriceA
 

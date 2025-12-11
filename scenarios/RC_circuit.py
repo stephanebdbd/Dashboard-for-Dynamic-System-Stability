@@ -1,6 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
-
 
 """
 scenario concret :  -- circuit RC --
@@ -26,6 +24,7 @@ Rc   resistance de couplage
 class CircuitRC:
 
     def __init__(self, r1: float, r2: float, r_couplage: float, c1: float, c2: float):
+        self.initial_conditions = [1.0, 1.0]
         
         self.r1 = r1  
         self.r2 = r2
@@ -62,6 +61,15 @@ class CircuitRC:
 
     def get_matriceA(self):
         return self.matriceA
+
+    def get_matrix(self):
+        return self.matriceA
+
+    def get_initial_conditions(self):
+        return self.initial_conditions
+
+    def set_initial_conditions(self, conditions):
+        self.initial_conditions = conditions
 
     def get_r1(self):
         return self.r1
