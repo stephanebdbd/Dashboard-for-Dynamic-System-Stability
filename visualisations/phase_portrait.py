@@ -5,10 +5,12 @@ import scipy.integrate as spi
 
 class PhasePortrait:
     def __init__(self, LS:ls, xlim:float, ylim:float, title="Phase Portrait"):
-        self.A = LS.get_matrix()
-        self.initial_conditions = LS.get_initial_conditions()
+        self.ls = LS
+        self.A = self.ls.get_matrix()
+        self.initial_conditions = self.ls.get_initial_conditions()
         self.xlim = xlim
         self.ylim = ylim
+        self.perturbations = []
         self.fig = plt.figure(xlim=self.xlim, ylim=self.ylim)
         self.flow_vectors = None
         self.eigen_vectors = None
@@ -84,11 +86,24 @@ class PhasePortrait:
         sol = spi.solve_ivp(xdot, [self.xlim, self.ylim], self.initial_conditions, t_eval=np.linspace(self.xlim, self.ylim, 250))
         plt.plot(sol.y[0, :], sol.y[1, :], color='orange', label="Trajectoire ("+r"$\dot{x}(0)$"+f" = {self.initial_conditions})")
 
+    def set_initial_conditions(self, initial_conditions):
+        self.initial_conditions = initial_conditions
+        self.ls.set_initial_conditions(initial_conditions)
+        self.compute_phase_portrait(self.fig._suptitle.get_text())
+
+    def add_perturbation(self, perturbation):
+        self.perturbations.append(perturbation)
+        self.set_initial_conditions(perturbation)
+    
+    def remove_perturbation(self, perturbation):
+        self.perturbations.remove(perturbation)
+        self.set_initial_conditions(self.initial_conditions)
 
     def get_phase_portrait_dict(self):
         return {
             "eigen_vectors": self.eigen_vectors,
             "flow_vectors": self.flow_vectors,
             "isoclines": self.isoclines,
-            "velocity_vectors": self.velocity_vectors
+            "velocity_vectors": self.velocity_vectors,
+            "perturbations": self.perturbations
         }

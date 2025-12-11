@@ -12,7 +12,7 @@ class LinearSystem:
         self.initial_conditions = {self.x1(0): initial_conditions[0], self.x2(0): initial_conditions[1]}
         self.solution = sp.dsolve(self.equation, ics=self.initial_conditions)
     
-    def edit_initial_conditions(self, initial_conditions : list[float]):
+    def set_initial_conditions(self, initial_conditions : list[float]):
         self.initial_conditions = {self.x1(0): initial_conditions[0], self.x2(0): initial_conditions[1]}
         self.solution = sp.dsolve(self.equation, ics=self.initial_conditions)
 
