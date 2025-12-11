@@ -18,3 +18,9 @@ class LinearSystem:
 
     def get_solution(self):
         return self.solution
+    
+    def get_matrix(self):
+        return self.A
+    
+    def get_initial_conditions(self):
+        return [self.initial_conditions[self.x1(0)], self.initial_conditions[self.x2(0)]]
