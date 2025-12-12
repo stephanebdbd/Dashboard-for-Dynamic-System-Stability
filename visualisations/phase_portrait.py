@@ -160,3 +160,6 @@ class PhasePortrait:
         )
 
         return fig
+
+    def get_perturbations(self):
+        return self.perturbations

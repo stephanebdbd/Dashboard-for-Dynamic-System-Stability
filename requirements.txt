@@ -1,0 +1,6 @@
+taipy
+numpy
+scipy
+matplotlib
+plotly
+sympy
