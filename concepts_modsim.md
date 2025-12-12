@@ -1,236 +1,75 @@
-### ***INFO-F-305: Stabilité des Systèmes Dynamiques Notions***
+# Stabilité des Systèmes Dynamiques: Notions
 
+---
 
+### **Condition Initiale** (d'une équation différentielle)
+Il s'agit de la valeur de l'état du système au temps $t = 0$. C'est le point de départ de la trajectoire.
 
+---
 
+### **Valeur Propre**
+Les valeurs propres représentent les racines de l'équation caractéristique associée à une matrice $A$. Elles sont les solutions $\lambda$ de l'équation :
+$$ \det(A - \lambda I) = 0 $$
+où :
+*   $A$ : la matrice du système
+*   $I$ : la matrice identité
 
+---
 
+### **Vecteur Propre**
+Un vecteur non nul $v$ dont la direction reste invariante lorsqu'il subit une transformation linéaire par la matrice $A$. Il est seulement étiré ou compressé par le facteur $\lambda$ (la valeur propre associée). It satisfait :
+$$ (A - \lambda_j I) v_j = 0 $$
+où $v_j$ est le vecteur propre associé à la valeur propre $\lambda_j$.
 
-###### **Condition initiale** (d'une équation différentielle)
+---
 
-Il s'agit de la valeur du système au temps t = 0.
+### **Trajectoire** (d'un système)
+Représente l'évolution des états du système dans le temps ($x(t)$), partant d'une condition initiale donnée.
 
+---
 
+### **Point d'Équilibre**
+Un point $x^*$ où le système est stationnaire, c'est-à-dire où la dérivée de l'état est nulle ($\dot{x} = 0$). Si le système démarre à ce point, il y reste indéfiniment.
 
+#### Stabilité d'un Point d'Équilibre
+Le type de stabilité dépend du signe de la partie réelle des valeurs propres ($\lambda_1, \lambda_2$) :
 
+*   **Nœud Stable** : $\lambda_1 < 0$ et $\lambda_2 < 0$ (Parties réelles négatives). Les trajectoires convergent vers le point.
+*   **Nœud Instable** : $\lambda_1 > 0$ et $\lambda_2 > 0$ (Parties réelles positives). Les trajectoires s'éloignent du point.
+*   **Point de Selle** (Instable) : Une valeur propre positive et l'autre négative ($\lambda_1 > 0, \lambda_2 < 0$). Les trajectoires s'approchent dans une direction mais s'éloignent dans l'autre.
+*   **Foyer Stable** : Valeurs propres complexes conjuguées avec partie réelle négative. Les trajectoires spiralent vers le point.
+*   **Foyer Instable** : Valeurs propres complexes conjuguées avec partie réelle positive. Les trajectoires spiralent en s'éloignant du point.
 
+---
 
+### **Définitions de Stabilité**
 
+#### Système Stable
+Un système est stable si, pour toute condition initiale proche du point d'équilibre, la trajectoire reste bornée (ne part pas à l'infini).
 
+#### Système Asymptotiquement Stable
+Un système est asymptotiquement stable si, en plus d'être stable, toutes les trajectoires tendent vers le point d'équilibre lorsque $t \to \infty$.
 
-###### **Valeur propre**
+#### Système Instable
+Un système est instable s'il existe au moins une condition initiale pour laquelle la trajectoire s'éloigne indéfiniment du point d'équilibre.
 
-Les valeurs propres représentent les racines de l'équation caractéristique associée à une matrice. Elles sont les solutions à l'équation ci-dessous:
+---
 
+### **Portrait de Phase**
+Une représentation graphique qui montre les trajectoires du système dans l'espace d'état (ex: $x_1$ vs $x_2$). Cela donne une vue d'ensemble du comportement qualitatif du système pour différentes conditions initiales.
 
+---
 
-det( A - lambda \* I) = 0
+### **Champ de Vecteurs** (Vecteurs Vitesse)
+Ce sont les petites flèches affichées sur le portrait de phase.
+*   En chaque point de l'espace, le vecteur vitesse indique la direction et la vitesse du changement d'état ($\dot{x} = Ax$).
+*   L'ensemble de ces vecteurs permet de visualiser le "flot" du système.
 
+---
 
+### **Isoclines**
+Courbes (ou droites pour les systèmes linéaires) où l'une des dérivées de l'état est nulle.
+*   **Nullcline $x_1$** : Lieu où $\dot{x}_1 = 0$. Les vecteurs vitesse sont verticaux.
+*   **Nullcline $x_2$** : Lieu où $\dot{x}_2 = 0$. Les vecteurs vitesse sont horizontaux.
 
-A: la matrice et I: matrice identité.
-
-
-
-
-
-
-
-
-
-
-
-###### **Vecteur propre**
-
-Un vecteur dont la direction reste la même lorsqu'il subit une transformation par une matrice. Il peut seulement être étiré ou compressé.
-
-
-
-det( A - lambda\_j \* I ) \* v\_j  = 0
-
-
-
-Avec A: notre matrice, Vj: le vecteur propre associé à la valeur propre j.
-
-
-
-
-
-
-
-
-
-
-
-
-
-###### **Trajectoire (d'un système)**
-
-Représente l'évolution des états du système dans le temps, à partir d'une condition initiale donnée.
-
-
-
-
-
-
-
-
-
-
-
-###### **Point d'équilibre**
-
-Point à partir duquel la trajectoire coïncide avec la condition initiale.
-
-
-
-**-> stabilité d'un point d'équilibre:**
-
-
-
-&nbsp;      	->  point d'équilibre = **"Nœud Stable"**
-
-		si lambda\_1 < 0   et lambda\_2 < 0 
-
-
-
-&nbsp;	->  point d'équilibre = **"Nœud Instable"**
-
-		si lambda\_1 > 0   et lambda\_2 > 0
-
-
-
-&nbsp;	-> point d'équilibre est instable = **"Point de Selle"**
-
-	        si lambda\_i > 0   et lambda\_j < 0  
-
-
-
-&nbsp;	-> point d'équilibre = "**Foyer stable"**
-
-&nbsp;	   Type de point d'équilibre, où les trajectoires du système tournent autour tout en se rapprochant.
-
-
-
-&nbsp;	-> point d'équilibre = "**Foyer instable"**
-
-&nbsp;	   Type de point d'équilibre, où les trajectoires du système tournent autour tout en s'éloignant.
-
-
-
-
-
-(lambda sont les valeurs propres)
-
-
-
-
-
-
-
-
-
-###### **Système stable**
-
-Un système dynamique linéaire est dit stable si son mouvement libre est limité pour chaque valeur de la condition initiale.
-
-
-
-
-
-
-
-
-
-###### **Système asymptotiquement stable**
-
-Un système dynamique linéaire est asymptotiquement stable si son mouvement libre tend vers le point d'équilibre lorsque t → ∞, pour chaque valeur de la condition initiale.
-
-
-
-
-
-
-
-
-
-###### **Système instable**
-
-Un système dynamique linéaire est dit instable s'il existe au moins une condition initiale telle que le mouvement libre qui en suit est non limité.
-
-
-
-
-
-
-
-
-
-###### **Portrait de phase** 
-
-Représentation graphique qui fournit une vue d'ensemble du comportement qualitatif d'un système dynamique, en visualisant l'évolution de ses trajectoires.
-
-
-
-
-
-
-
-
-
-###### **Vecteur vitesse** 
-
-(-> les tous petits vecteurs (fleches) apparaissant en grande quantité sur portrait de phase)
-
-
-
-Le Vecteur vitesse représente le vecteur obtenu en resolvant le système en un point de l'espace. 
-
-Ils peuvent donc être représentés en tout point de l'espace.
-
-Et pour une grande quantité de points, ces vecteurs vitesses nous permettent d'obtenir une estimation du comportement d'un système.
-
-
-
-
-
-
-
-###### **Isoclines**
-
-Droites ou courbes pour lesquelles les l'une des dérivées du système est nulle.
-
-
-
-&nbsp;     -> elles divisent portrait de phase en région où les signes de x'1 et x'2 changent, déterminant ainsi le direction des vecteurs vitesse.
-
-&nbsp;     -> Sur les Isoclines: -> vecteur vitesse sont alignés horizontalement (quand x'2 = 0)
-
-&nbsp;                           -> verticalement (quand x'1 = 0)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Les isoclines divisent le plan de phase en régions où les signes des dérivées sont constants, ce qui aide à esquisser le portrait de phase à la main.

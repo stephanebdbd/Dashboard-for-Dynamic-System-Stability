@@ -1,7 +1,8 @@
 import numpy as np
 import sympy as sp
 from scipy.linalg import solve_continuous_lyapunov
-from ..linear_system import LinearSystem as ls
+from linear_system import LinearSystem as ls
+import plotly.graph_objects as go
 
 class LyapunovVisualizer:
     def __init__(self, LS: ls):
@@ -39,3 +40,40 @@ class LyapunovVisualizer:
     
     def get_lyapunov_derivative(self):
         return self.Vdot
+
+    def get_plotly_figure(self, x_lim=10, y_lim=10):
+        # Create callable function from symbolic expression
+        if self.V is None:
+            return go.Figure()
+
+        V_func = sp.lambdify((self.x1, self.x2), self.V, 'numpy')
+
+        # Generate meshgrid
+        x = np.linspace(-x_lim, x_lim, 100)
+        y = np.linspace(-y_lim, y_lim, 100)
+        X, Y = np.meshgrid(x, y)
+        
+        # Calculate Z values
+        Z = V_func(X, Y)
+
+        # Create Plotly Figure
+        fig = go.Figure(data=[go.Surface(z=Z, x=X, y=Y, colorscale='Viridis', opacity=0.8)])
+
+        fig.update_layout(
+            title='Lyapunov Function V(x)',
+            width=None,
+            height=700,
+            scene=dict(
+                xaxis_title='x1',
+                yaxis_title='x2',
+                zaxis_title='V(x)',
+                xaxis=dict(gridcolor='rgba(255, 255, 255, 0.1)', backgroundcolor='#16213e'),
+                yaxis=dict(gridcolor='rgba(255, 255, 255, 0.1)', backgroundcolor='#16213e'),
+                zaxis=dict(gridcolor='rgba(255, 255, 255, 0.1)', backgroundcolor='#16213e')
+            ),
+            margin=dict(l=0, r=0, b=0, t=50),
+            paper_bgcolor='#16213e',
+            font=dict(color='#e9ecef', family="Outfit")
+        )
+
+        return fig

@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from ..linear_system import LinearSystem
+from linear_system import LinearSystem
 
 
 """
@@ -52,6 +52,15 @@ class ModelePharma:
     
     def get_const_elimination_comp1(self):
         return self.const_elimination_comp1
+    
+    def get_matrix(self):
+        return self.LS.get_matrix()
+    
+    def get_initial_conditions(self):
+        return self.LS.get_initial_conditions()
+    
+    def getValeurs_propres(self):
+        return self.LS.getValeurs_propres()
     
 
     # -------- SETTERS POUR MODIF LES DONNEES--------------------

@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from ..linear_system import LinearSystem
+from linear_system import LinearSystem
 
 
 """
@@ -61,6 +61,15 @@ class EpidemicModel:
     
     def get_importation_v1_vers_v2(self):
         return self.importation_v1_vers_v2
+    
+    def get_matrix(self):
+        return self.LS.get_matrix()
+    
+    def get_initial_conditions(self):
+        return self.LS.get_initial_conditions()
+    
+    def getValeurs_propres(self):
+        return self.LS.getValeurs_propres()
 
 # ------------------ SETTERS  POUR CHANGER LES VALEURS DES COMPOSANTS
 

@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from ..linear_system import LinearSystem
+from linear_system import LinearSystem
 
 
 """
@@ -57,6 +57,15 @@ class CircuitRC:
     
     def get_c2(self):
         return self.c2 
+    
+    def get_matrix(self):
+        return self.LS.get_matrix()
+    
+    def get_initial_conditions(self):
+        return self.LS.get_initial_conditions()
+    
+    def getValeurs_propres(self):
+        return self.LS.getValeurs_propres()
     
 #  ---------- SETTERS ET MISE A JOUR DES COMPOSANTES DES MATRICES
     

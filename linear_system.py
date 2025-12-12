@@ -74,5 +74,9 @@ class LinearSystem:
     def getVecteurs_propres(self):
         return np.linalg.eig(self.A_num)[1]
     
+    def get_initial_conditions(self):
+        return (self.initial_conditions[self.x1(self.t).subs(self.t, 0)],
+                self.initial_conditions[self.x2(self.t).subs(self.t, 0)])
+    
     def get_matrix(self):
-        return self.A
+        return self.A_num
