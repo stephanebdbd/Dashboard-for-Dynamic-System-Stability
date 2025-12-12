@@ -4,6 +4,7 @@ from scenarios.Analyse_Pharma import ModelePharma
 from scenarios.Epidemic_flux import EpidemicModel
 from scenarios.RC_circuit import CircuitRC
 from visualisations.phase_portrait import PhasePortrait
+from visualisations.lyapunov import LyapunovVisualizer
 
 # ==============================================================================
 #                               GLOBAL STATE
@@ -14,6 +15,7 @@ scenario_selector = ["Pharma", "Epidemic", "RC Circuit"]
 
 # --- Current Display State ---
 current_figure = None
+current_lyapunov_figure = None
 current_analysis_md = ""
 
 # --- Scenario Parameters (State Variables) ---
@@ -22,7 +24,6 @@ pharma_trans_12 = 0.5
 pharma_trans_21 = 0.1
 pharma_elim = 0.2
 
-# EPIDEMIC
 # EPIDEMIC
 epi_disp_1 = 0.2
 epi_disp_2 = 0.5
@@ -84,8 +85,10 @@ def update_simulation(state):
 
         if model:
              # Generate Plot
-             pp = PhasePortrait(model, xlim=10, ylim=10, title=f"Real-time Simulation: {scenario}")
+             pp = PhasePortrait(model, xlim=10, ylim=10, title=f"Phase Portrait: {scenario}")
+             ly = LyapunovVisualizer(model)
              state.current_figure = pp.get_plotly_figure()
+             state.current_lyapunov_figure = ly.get_plotly_figure()
              state.current_analysis_md = get_analysis_md(model)
              
     except Exception as e:
@@ -111,7 +114,7 @@ def on_change(state, var_name, var_value):
 # ==============================================================================
 
 page = """
-# Multi-Scenario **Simulator**
+# **Visualizing Stability: Educational Dashboard**
 
 <|layout|columns=350px 1|
 
@@ -144,9 +147,14 @@ page = """
 |> 
 
 <|part|class_name=main-viz|
+<|layout|columns=1 1|
 <|part|class_name=chart-card|
 <|chart|figure={current_figure}|>
 <|{current_analysis_md}|text|mode=md|>
+|>
+<|part|class_name=chart-card|
+<|chart|figure={current_lyapunov_figure}|>
+|>
 |>
 |>
 
