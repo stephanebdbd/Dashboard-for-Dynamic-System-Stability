@@ -38,6 +38,18 @@ rc_rc = 2000.0
 rc_c1 = 1e-3 # 1 mF
 rc_c2 = 1e-3 # 1 mF
 
+show_concepts = False
+concepts_md = ""
+with open("concepts_modsim.md", "r", encoding="utf-8") as f:
+    concepts_md = f.read()
+
+
+def open_concepts(state):
+    state.show_concepts = True
+
+def close_concepts(state):
+    state.show_concepts = False
+
 
 # ==============================================================================
 #                               LOGIC & HELPERS
@@ -145,6 +157,8 @@ page = """
 **C2 (Farad)**: <|{rc_c2}|slider|min=1e-5|max=5e-3|step=1e-4|>
 |>
 
+<br/>
+<|Concepts|button|on_action=open_concepts|class_name=full-width|>
 |> 
 
 <|part|class_name=main-viz|
@@ -160,6 +174,11 @@ page = """
 |>
 
 |> 
+
+<|{show_concepts}|pane|anchor=right|width=30%|
+<|Concepts & Définitions|text|class_name=h2|>
+<|{concepts_md}|text|mode=md|>
+|>
 """
 
 if __name__ == "__main__":
