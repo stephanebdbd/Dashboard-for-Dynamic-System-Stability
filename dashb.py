@@ -115,7 +115,7 @@ def on_change(state, var_name, var_value):
 # ==============================================================================
 
 page = """
-# Modelisation et Simulation **
+# **Visualizing Stability: Educational Dashboard**
 
 <|layout|columns=350px 1|
 
