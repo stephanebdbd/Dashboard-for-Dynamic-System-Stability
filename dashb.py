@@ -19,8 +19,8 @@ current_analysis_md = ""
 # --- Scenario Parameters (State Variables) ---
 # PHARMA
 pharma_trans_12 = 0.5
-pharma_trans_21 = 0.5
-pharma_elim = 0.5
+pharma_trans_21 = 0.1
+pharma_elim = 0.2
 
 # EPIDEMIC
 epi_disp_1 = 0.1

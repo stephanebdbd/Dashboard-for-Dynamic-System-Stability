@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from ..linear_system import LinearSystem
+from linear_system import LinearSystem
 
 
 """
@@ -30,6 +30,7 @@ class ModelePharma:
         self.const_transfert_comp1_vers_comp2 =  const_transfert_comp1_vers_comp2    #cste transfert compartiment 1 vers 2
         self.const_transfert_comp2_vers_comp1 = const_transfert_comp2_vers_comp1      # 2 vers 1
         self.const_elimination_comp1  = const_elimination_comp1                       #elimination depuis le comp1 (sang)
+        self.initial_conditions = [5.0, 0.0]
 
         #coeff dans A
         self.matriceA = np.array([
@@ -53,6 +54,15 @@ class ModelePharma:
         
     def get_matriceA(self):
         return self.matriceA
+
+    def get_matrix(self):
+        return self.matriceA
+
+    def get_initial_conditions(self):
+        return self.initial_conditions
+
+    def set_initial_conditions(self, initial_conditions):
+        self.initial_conditions = list(initial_conditions)
 
 
     def get_const_transfert_comp1_vers_comp2(self):

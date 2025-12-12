@@ -5,12 +5,15 @@ import plotly.graph_objects as go
 import plotly.figure_factory as ff
 
 class PhasePortrait:
-    def __init__(self, LS:ls, xlim:float, ylim:float, title="Phase Portrait"):
+    def __init__(self, LS:ls, xlim:float, ylim:float, title="Phase Portrait", xmin:float=None, ymin:float=None, normalize_vectors=True):
         self.ls = LS
         self.A = self.ls.get_matrix()
         self.initial_conditions = self.ls.get_initial_conditions()
         self.xlim = xlim
         self.ylim = ylim
+        self.xmin = xmin if xmin is not None else -xlim
+        self.ymin = ymin if ymin is not None else -ylim
+        self.normalize_vectors = normalize_vectors
         self.title = title
         self.perturbations = []
         
@@ -29,18 +32,26 @@ class PhasePortrait:
 
 
     def compute_flow_vectors(self):
-        x1, x2 = np.meshgrid(np.arange(-self.xlim, self.xlim+0.1, 0.2), np.arange(-self.ylim, self.ylim+0.1, 0.2))
+        x1, x2 = np.meshgrid(
+            np.arange(self.xmin, self.xlim+0.1, 0.5), 
+            np.arange(self.ymin, self.ylim+0.1, 0.5)
+        )
         x1_values = self.A[0,0]*x1 + self.A[0,1]*x2
         x2_values = self.A[1,0]*x1 + self.A[1,1]*x2
         
-        norms = np.sqrt(x1_values**2 + x2_values**2)
-        norms[norms==0] = 1 
-        
-        x1_normalized = x1_values / norms
-        x2_normalized = x2_values / norms
+        if self.normalize_vectors:
+            norms = np.sqrt(x1_values**2 + x2_values**2)
+            norms[norms==0] = 1 
+            
+            x1_final = x1_values / norms
+            x2_final = x2_values / norms
+            vector_scale = 0.5
+        else:
+            x1_final = x1_values
+            x2_final = x2_values
+            vector_scale = 0.15
 
-        vector_scale = 25
-        self.flow_vectors = (x1, x2, x1_normalized * vector_scale, x2_normalized * vector_scale)
+        self.flow_vectors = (x1, x2, x1_final * vector_scale, x2_final * vector_scale)
 
     def compute_eigen_vectors(self):
         v = np.linalg.eig(self.A)[1]
@@ -123,10 +134,10 @@ class PhasePortrait:
             title=self.title,
             xaxis_title="x1",
             yaxis_title="x2",
-            xaxis=dict(range=[-self.xlim, self.xlim], constrain="domain"),
-            yaxis=dict(range=[-self.ylim, self.ylim], scaleanchor="x", scaleratio=1),
+            xaxis=dict(range=[self.xmin, self.xlim], constrain="domain"),
+            yaxis=dict(range=[self.ymin, self.ylim], scaleanchor="x", scaleratio=1),
             width=None,
-            height=400,
+            height=700,
             showlegend=True,
             plot_bgcolor='white'
         )

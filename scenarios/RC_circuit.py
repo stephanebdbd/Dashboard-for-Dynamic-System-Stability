@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from ..linear_system import LinearSystem
+from linear_system import LinearSystem
 
 
 """
@@ -33,6 +33,7 @@ class CircuitRC:
         self.r_couplage = r_couplage
         self.c1 = c1
         self.c2 = c2
+        self.initial_conditions = [1.0, 1.0]
 
         #coeff dans A
         self.matriceA = np.array([
@@ -58,6 +59,15 @@ class CircuitRC:
 
     def get_matriceA(self):
         return self.matriceA
+
+    def get_matrix(self):
+        return self.matriceA
+
+    def get_initial_conditions(self):
+        return self.initial_conditions
+
+    def set_initial_conditions(self, initial_conditions):
+        self.initial_conditions = list(initial_conditions)
 
     def get_r1(self):
         return self.r1

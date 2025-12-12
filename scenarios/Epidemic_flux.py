@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from .. linear_system import LinearSystem
+from linear_system import LinearSystem
 
 
 """
@@ -37,6 +37,8 @@ class EpidemicModel:
         self.importation_v2_vers_v1 = importation_v2_vers_v1
         self.importation_v1_vers_v2 = importation_v1_vers_v2
 
+        self.initial_conditions = [1.0, 1.0]
+
         #coeff dans A
         self.matriceA = np.array( [
                             [-disparition_v1, importation_v2_vers_v1],
@@ -57,6 +59,15 @@ class EpidemicModel:
     
     def get_matriceA(self):
         return self.matriceA
+
+    def get_matrix(self):
+        return self.matriceA
+
+    def get_initial_conditions(self):
+        return self.initial_conditions
+
+    def set_initial_conditions(self, initial_conditions):
+        self.initial_conditions = list(initial_conditions)
     
     def get_disparition_v1(self):
         return self.disparition_v1
