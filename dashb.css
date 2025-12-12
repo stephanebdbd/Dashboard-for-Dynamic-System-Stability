@@ -15,7 +15,7 @@ body {
     color: var(--text-white);
 }
 
-/* Title Styling */
+
 h1 {
     text-align: center;
     font-weight: 600;
@@ -27,7 +27,7 @@ h1 {
     font-size: 3rem !important;
 }
 
-/* Selector Container */
+
 .selector-container {
     display: flex;
     justify-content: center;
@@ -41,13 +41,10 @@ h1 {
     margin-right: auto;
 }
 
-/* Charts Grid */
 .charts-grid {
     padding: 0 2rem;
 }
 
-/* Individual Chart Card */
-/* Chart Card Container */
 .chart-card {
     background-color: var(--bg-card);
     padding: 1.5rem;
@@ -67,7 +64,6 @@ h1 {
     border-color: var(--secondary-color);
 }
 
-/* Analysis Info Text */
 .analysis-info {
     margin-top: 1rem;
     padding-top: 1rem;
@@ -83,7 +79,6 @@ h1 {
     margin-right: 0.5rem;
 }
 
-/* Sidebar Controls */
 .sidebar-controls {
     background-color: var(--bg-card);
     padding: 1.5rem;
@@ -98,12 +93,10 @@ h1 {
     padding: 1rem;
 }
 
-/* Enhancing Slider Labels */
 .taipy-slider {
     margin-bottom: 1.5rem;
 }
 
-/* Button Grid */
 .taipy-button {
     width: 100%;
     margin-bottom: 0.5rem;
@@ -117,13 +110,10 @@ h1 {
     color: white;
 }
 
-/* Reuse existing classes */
 .selector-container {
-    /* No longer needed in new layout but good to keep or remove */
     display: none;
 }
 
-/* Matrix display style */
 .matrix-block {
     font-family: 'Courier New', monospace;
     background: rgba(0, 0, 0, 0.2);
@@ -134,12 +124,10 @@ h1 {
     white-space: pre;
 }
 
-/* Taipy specifics override */
 .taipy-selector {
     width: 100%;
 }
 
 .taipy-chart {
     height: 600px !important;
-    /* Larger for single view */
 }

@@ -93,52 +93,6 @@ def update_simulation(state):
         notify(state, 'error', f"Simulation Error: {e}")
 
 
-def load_preset(state, preset_id):
-    """Loads values from the classic 4 situations."""
-    scenario = state.selected_scenario
-    print(f"Loading Preset {preset_id} for {scenario}")
-    
-    if scenario == "Pharma":
-        vals = [
-            (0.5, 0.5, 0.5), # Sit 1
-            (0.9, 0.1, 0.5), # Sit 2
-            (0.1, 0.9, 0.5), # Sit 3
-            (0.5, 0.5, 0.9)  # Sit 4
-        ][preset_id]
-        state.pharma_trans_12 = vals[0]
-        state.pharma_trans_21 = vals[1]
-        state.pharma_elim = vals[2]
-
-    elif scenario == "Epidemic":
-        vals = [
-             (0.1, 0.1, 0.1, 0.1),
-             (0.5, 0.1, 0.1, 0.1),
-             (0.1, 0.5, 0.1, 0.1),
-             (0.9, 0.9, 0.9, 0.9)
-        ][preset_id]
-        state.epi_disp_1 = vals[0]
-        state.epi_disp_2 = vals[1]
-        state.epi_imp_21 = vals[2]
-        state.epi_imp_12 = vals[3]
-        
-    elif scenario == "RC Circuit":
-        # R1, R2, Rc, C1, C2
-        vals = [
-            (1000.0, 1000.0, 1000.0, 1e-6, 1e-6),
-            (100.0, 1000.0, 1000.0, 1e-6, 1e-6),
-            (1000.0, 1000.0, 1000.0, 10e-6, 1e-6),
-            (5000.0, 5000.0, 5000.0, 1e-6, 1e-6)
-        ][preset_id]
-        state.rc_r1 = vals[0]
-        state.rc_r2 = vals[1]
-        state.rc_rc = vals[2]
-        state.rc_c1 = vals[3]
-        state.rc_c2 = vals[4]
-
-    # Trigger update
-    update_simulation(state)
-
-
 def on_init(state):
     update_simulation(state)
 
@@ -157,32 +111,29 @@ def on_change(state, var_name, var_value):
 # ==============================================================================
 
 page = """
-# Multi-Scenario **Simulator** & Interactive Playground
+# Multi-Scenario **Simulator**
 
 <|layout|columns=350px 1|
-
 
 <|part|class_name=sidebar-controls|
 <|{selected_scenario}|selector|lov={scenario_selector}|dropdown=True|label=Select Scenario|class_name=full-width|>
 
 ### **Parameters**
 
-<|part|visible={selected_scenario == 'Pharma'}|
+<|part|render={selected_scenario == 'Pharma'}|
 **Transfert (1->2)**: <|{pharma_trans_12}|slider|min=0.0|max=2.0|step=0.05|>
 **Transfert (2->1)**: <|{pharma_trans_21}|slider|min=0.0|max=2.0|step=0.05|>
 **Elimination**: <|{pharma_elim}|slider|min=0.0|max=2.0|step=0.05|>
 |>
 
-
-<|part|visible={selected_scenario == 'Epidemic'}|
+<|part|render={selected_scenario == 'Epidemic'}|
 **Disparition V1**: <|{epi_disp_1}|slider|min=0.01|max=1.0|step=0.01|>
 **Disparition V2**: <|{epi_disp_2}|slider|min=0.01|max=1.0|step=0.01|>
 **Import (2->1)**: <|{epi_imp_21}|slider|min=0.0|max=1.0|step=0.01|>
 **Import (1->2)**: <|{epi_imp_12}|slider|min=0.0|max=1.0|step=0.01|>
 |>
 
-
-<|part|visible={selected_scenario == 'RC Circuit'}|
+<|part|render={selected_scenario == 'RC Circuit'}|
 **R1 (Ohms)**: <|{rc_r1}|slider|min=100|max=10000|step=100|>
 **R2 (Ohms)**: <|{rc_r2}|slider|min=100|max=10000|step=100|>
 **Rc (Couplage)**: <|{rc_rc}|slider|min=100|max=10000|step=100|>
@@ -190,25 +141,13 @@ page = """
 **C2 (Farad)**: <|{rc_c2}|slider|min=1e-7|max=1e-5|step=1e-7|>
 |>
 
-<br/>
-### **Presets** (Classic Situations)
-<|layout|columns=1 1|
-<|Sit 1|button|on_action=load_preset|id=0|>
-<|Sit 2|button|on_action=load_preset|id=1|>
-<|Sit 3|button|on_action=load_preset|id=2|>
-<|Sit 4|button|on_action=load_preset|id=3|>
-|>
-
 |> 
 
 <|part|class_name=main-viz|
-
 <|part|class_name=chart-card|
 <|chart|figure={current_figure}|>
-
 <|{current_analysis_md}|text|mode=md|>
 |>
-
 |>
 
 |> 

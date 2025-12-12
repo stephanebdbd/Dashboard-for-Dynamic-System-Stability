@@ -1,5 +1,5 @@
 import numpy as np
-from ..linear_system import LinearSystem as ls
+import linear_system as ls
 import scipy.integrate as spi
 import plotly.graph_objects as go
 import plotly.figure_factory as ff
