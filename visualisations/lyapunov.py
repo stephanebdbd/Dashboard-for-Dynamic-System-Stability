@@ -1,5 +1,5 @@
 import sympy as sp
-from linear_system import ls
+from ..linear_system import LinearSystem as ls
 
 class LyapunovVisualizer:
     def __init__(self, LS: ls):
