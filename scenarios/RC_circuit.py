@@ -1,4 +1,7 @@
 import numpy as np
+import matplotlib.pyplot as plt
+from ..linear_system import LinearSystem
+
 
 """
 scenario concret :  -- circuit RC --
@@ -24,7 +27,6 @@ Rc   resistance de couplage
 class CircuitRC:
 
     def __init__(self, r1: float, r2: float, r_couplage: float, c1: float, c2: float):
-        self.initial_conditions = [1.0, 1.0]
         
         self.r1 = r1  
         self.r2 = r2
@@ -38,11 +40,6 @@ class CircuitRC:
                             [ 1/(r_couplage*c2),               - (1/(r2*c2) + 1/(r_couplage*c2))]
                                 ])
 
-        #les coeffs 
-        self.A_00 = self.matriceA[0, 0]
-        self.A_01 = self.matriceA[0, 1]
-        self.A_10 = self.matriceA[1, 0]
-        self.A_11 = self.matriceA[1, 1]
 
         self.update_matrice()
 
@@ -61,15 +58,6 @@ class CircuitRC:
 
     def get_matriceA(self):
         return self.matriceA
-
-    def get_matrix(self):
-        return self.matriceA
-
-    def get_initial_conditions(self):
-        return self.initial_conditions
-
-    def set_initial_conditions(self, conditions):
-        self.initial_conditions = conditions
 
     def get_r1(self):
         return self.r1
@@ -163,12 +151,56 @@ class CircuitRC:
             self.point_eq_stability = "INSTABLE -> POINT SELLE"
 
         return self.point_eq_stability
+    
+
+    def showData(self):
+       print("matrice:",self.matriceA)
+       print(' ')
+       print("trace:",self.getTrace())
+       print(' ')
+       print("det:",self.getDeterminant() )
+       print('')
+       print('spectre:', self.getValeurs_propres())
+       print('')
+       print('vect propre:', self.getVecteurs_propres() )
+       print('')
+       print('stability:', self.get_stability())
+       print('')
+       print("point d'eq stability:", self.get_PointEquilibre_stability() )
+    
+
+
+    #RESOUDRE LE SYSTEME LINEAIRE SUR BASE DES COND INIT [1,1]
+    def solve_linear_system(self):
+        conditions_initiales = [1,1]
+        liste_matriceA = self.matriceA.tolist()
+        self.LinearSyst = LinearSystem(liste_matriceA , conditions_initiales)
+
+        return self.LinearSyst.get_solution()
             
 
 
 
 
        
+
+if __name__ == "__main__":
+
+    r1 = float(input("entrez valeur resistance 1:  "))
+    r2 = float(input("entrez valeur resistance 2:  ")) 
+    r_couplage = float(input("entrez valeur resistance de couplage:  "))    
+    c1 = float(input("entrez valeur condasateur :  "))  
+    c2 = float(input("entrez valeur condenstateur 2:  "))
+
+
+    circuitRc = CircuitRC(r1, r2, r_couplage, c1, c2)
+
+    circuitRc.showData()
+    
+    #voir solutions analytique
+    sol = circuitRc.solve_linear_system()
+    for eq in sol:
+        print(eq)
 
     
 

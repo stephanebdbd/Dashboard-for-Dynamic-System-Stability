@@ -1,4 +1,7 @@
 import numpy as np
+import matplotlib.pyplot as plt
+from ..linear_system import LinearSystem
+
 
 """
 scenario concret :  -- Modèle à deux compartiments --
@@ -23,7 +26,6 @@ x'2 =  cst_transf_c1_c2 . x1  -  cst_transf_c2_c1 . x2
 class ModelePharma:
 
     def __init__(self, const_transfert_comp1_vers_comp2: float, const_transfert_comp2_vers_comp1: float, const_elimination_comp1: float):
-        self.initial_conditions = [1.0, 1.0]
         
         self.const_transfert_comp1_vers_comp2 =  const_transfert_comp1_vers_comp2    #cste transfert compartiment 1 vers 2
         self.const_transfert_comp2_vers_comp1 = const_transfert_comp2_vers_comp1      # 2 vers 1
@@ -49,15 +51,6 @@ class ModelePharma:
 
 
         
-    def get_matrix(self):
-        return self.matriceA
-
-    def get_initial_conditions(self):
-        return self.initial_conditions
-
-    def set_initial_conditions(self, conditions):
-        self.initial_conditions = conditions
-
     def get_matriceA(self):
         return self.matriceA
 
@@ -138,11 +131,51 @@ class ModelePharma:
             self.point_eq_stability = "INSTABLE -> POINT SELLE"
 
         return self.point_eq_stability
+    
+
+    #RESOUDRE LE SYSTEME LINEAIRE SUR BASE DES COND INIT [1,1]
+    def solve_linear_system(self):
+        conditions_initiales = [1,1]
+        liste_matriceA = self.matriceA.tolist()
+        self.LinearSyst = LinearSystem(liste_matriceA , conditions_initiales)
+
+        return self.LinearSyst.get_solution()
+    
+
+    def showData(self):
+       print("matrice:",self.matriceA)
+       print(' ')
+       print("trace:",self.getTrace())
+       print(' ')
+       print("det:",self.getDeterminant() )
+       print('')
+       print('spectre:', self.getValeurs_propres())
+       print('')
+       print('vect propre:', self.getVecteurs_propres() )
+       print('')
+       print('stability:', self.get_stability())
+       print('')
+       print("point d'eq stability:", self.get_PointEquilibre_stability() )
             
 
 
 
 
-       
 
+if __name__ == '__main__':
+    const_transfert_comp1_vers_comp2 = float(input("Entrez taux de transfert Comp1 (sang) -> comp 2 (tissus)  :  "))
+    const_transfert_comp2_vers_comp1 = float(input("Entrez taux de transfert Comp2 (sang) -> comp 1 (tissus)  :  "))
+    const_elimination_comp1 = float(input("Entrez taux d'elimination depuis comp 1  :  "))
+
+
+    Model = ModelePharma(const_transfert_comp1_vers_comp2, const_transfert_comp2_vers_comp1, const_elimination_comp1)
+
+    print(Model.showData())
+
+    #voir solutions analytique
+    sol = Model.solve_linear_system()
+    for eq in sol:
+        print(eq)
+
+    
     

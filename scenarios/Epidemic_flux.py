@@ -1,4 +1,7 @@
 import numpy as np
+import matplotlib.pyplot as plt
+from .. linear_system import LinearSystem
+
 
 """
 scenario concret :  -- Epidemiologie: echanges et flux de malades entre ville 1 et ville 2  --
@@ -28,8 +31,7 @@ importation -> coef positif ou nul (si pas d'importation)
 
 class EpidemicModel:
 
-    def __init__(self, disparition_v1:float , disparition_v2: float,  importation_v2_vers_v1: float, importation_v1_vers_v2: float ):
-        self.initial_conditions = [1.0, 1.0]
+    def __init__(self, disparition_v1 , disparition_v2,  importation_v2_vers_v1, importation_v1_vers_v2 ):
         self.disparition_v1 = disparition_v1
         self.disparition_v2 = disparition_v2
         self.importation_v2_vers_v1 = importation_v2_vers_v1
@@ -42,12 +44,6 @@ class EpidemicModel:
                         ] )
 
 
-        #les coeffs 
-        self.A_00 = self.matriceA[0, 0]
-        self.A_01 = self.matriceA[0, 1]
-        self.A_10 = self.matriceA[1, 0]
-        self.A_11 = self.matriceA[1, 1]
-
         self.update_matrice()
 
     
@@ -59,15 +55,6 @@ class EpidemicModel:
 
 
     
-    def get_matrix(self):
-        return self.matriceA
-
-    def get_initial_conditions(self):
-        return self.initial_conditions
-
-    def set_initial_conditions(self, conditions):
-        self.initial_conditions = conditions
-
     def get_matriceA(self):
         return self.matriceA
     
@@ -154,6 +141,16 @@ class EpidemicModel:
             self.point_eq_stability = "INSTABLE -> POINT SELLE"
 
         return self.point_eq_stability
+    
+
+
+   #RESOUDRE LE SYSTEME LINEAIRE SUR BASE DES COND INIT [1,1]
+    def solve_linear_system(self):
+        conditions_initiales = [1,1]
+        liste_matriceA = self.matriceA.tolist()
+        self.LinearSyst = LinearSystem(liste_matriceA , conditions_initiales)
+
+        return self.LinearSyst.get_solution()
             
 
     
@@ -191,9 +188,16 @@ if __name__ == "__main__":
     ModelEpi = EpidemicModel(disparition_v1, disparition_v2, importation_v2_vers_v1, importation_v1_vers_v2)
 
     ModelEpi.showData()
+    
+    #voir solutions analytique
+    sol = ModelEpi.solve_linear_system()
+    for eq in sol:
+        print(eq)
+
 
 
        
 
     
+
 
