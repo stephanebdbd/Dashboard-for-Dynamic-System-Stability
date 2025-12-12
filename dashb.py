@@ -23,17 +23,18 @@ pharma_trans_21 = 0.1
 pharma_elim = 0.2
 
 # EPIDEMIC
-epi_disp_1 = 0.1
-epi_disp_2 = 0.1
+# EPIDEMIC
+epi_disp_1 = 0.2
+epi_disp_2 = 0.5
 epi_imp_21 = 0.1 # 2 vers 1
-epi_imp_12 = 0.1 # 1 vers 2
+epi_imp_12 = 0.05 # 1 vers 2
 
 # RC CIRCUIT
-rc_r1 = 1000.0
-rc_r2 = 1000.0
-rc_rc = 1000.0
-rc_c1 = 1e-6
-rc_c2 = 1e-6
+rc_r1 = 2000.0
+rc_r2 = 2000.0
+rc_rc = 2000.0
+rc_c1 = 1e-3 # 1 mF
+rc_c2 = 1e-3 # 1 mF
 
 
 # ==============================================================================
@@ -47,10 +48,9 @@ def get_analysis_md(model):
     stability = model.get_stability()
     eq_stability = model.get_PointEquilibre_stability()
     
-    matrix_str = f"[ {A[0,0]:.2f}  {A[0,1]:.2f} ]\n[ {A[1,0]:.2f}  {A[1,1]:.2f} ]"
     eig_str = f"λ₁={eigvals[0]:.2f}, λ₂={eigvals[1]:.2f}"
     
-    md = f"**System Stability:** {stability}<br/><br/>**Equilibrium:** {eq_stability}<br/><br/>**Eigenvalues:** {eig_str}<br/><br/>**Matrix A:**<br/>{matrix_str.replace(chr(10), '<br/>')}"
+    md = f"**System Stability:** {stability}\n\n**Equilibrium:** {eq_stability}\n\n**Eigenvalues:** {eig_str}\n\n"
     return md
 
 
@@ -137,8 +137,8 @@ page = """
 **R1 (Ohms)**: <|{rc_r1}|slider|min=100|max=10000|step=100|>
 **R2 (Ohms)**: <|{rc_r2}|slider|min=100|max=10000|step=100|>
 **Rc (Couplage)**: <|{rc_rc}|slider|min=100|max=10000|step=100|>
-**C1 (Farad)**: <|{rc_c1}|slider|min=1e-7|max=1e-5|step=1e-7|>
-**C2 (Farad)**: <|{rc_c2}|slider|min=1e-7|max=1e-5|step=1e-7|>
+**C1 (Farad)**: <|{rc_c1}|slider|min=1e-5|max=5e-3|step=1e-4|>
+**C2 (Farad)**: <|{rc_c2}|slider|min=1e-5|max=5e-3|step=1e-4|>
 |>
 
 |> 
@@ -154,4 +154,4 @@ page = """
 """
 
 if __name__ == "__main__":
-    Gui(page=page, css_file="dashb.css").run(dark_mode=True, port="auto")
+    Gui(page=page).run(dark_mode=True, port="auto")
