@@ -114,7 +114,10 @@ class PhasePortrait:
 
         if self.trajectory_data is not None:
             fig.add_trace(go.Scatter(x=self.trajectory_data[0], y=self.trajectory_data[1], mode='lines', name='Trajectory', line=dict(color='orange', width=3)))
-            fig.add_trace(go.Scatter(x=[self.trajectory_data[0][0]], y=[self.trajectory_data[1][0]], mode='markers', name='Start', marker=dict(size=10, color='orange')))
+            fig.add_trace(go.Scatter(x=[self.trajectory_data[0][0]], y=[self.trajectory_data[1][0]], mode='markers', name='Start Point', marker=dict(size=12, color='orange', symbol='circle')))
+            
+        # Equilibrium Point (0,0)
+        fig.add_trace(go.Scatter(x=[0], y=[0], mode='markers', name='Equilibrium', marker=dict(size=12, color='black', symbol='x')))
 
         fig.update_layout(
             title=self.title,

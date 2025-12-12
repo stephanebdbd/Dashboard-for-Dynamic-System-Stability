@@ -1,0 +1,145 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+    --primary-color: #ff6b6b;
+    --secondary-color: #4ecdc4;
+    --bg-dark: #1a1a2e;
+    --bg-card: #16213e;
+    --text-white: #e9ecef;
+}
+
+body {
+    font-family: 'Outfit', sans-serif !important;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+}
+
+/* Title Styling */
+h1 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 3rem !important;
+}
+
+/* Selector Container */
+.selector-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+    padding: 1rem;
+    background: var(--bg-card);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Charts Grid */
+.charts-grid {
+    padding: 0 2rem;
+}
+
+/* Individual Chart Card */
+/* Chart Card Container */
+.chart-card {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    margin: 1.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.2s;
+    /* Ensure card takes full available width in grid */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary-color);
+}
+
+/* Analysis Info Text */
+.analysis-info {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: #aeb9cc;
+    line-height: 1.6;
+}
+
+.analysis-label {
+    color: var(--secondary-color);
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+/* Sidebar Controls */
+.sidebar-controls {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    height: 100vh;
+    /* Full height */
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.main-viz {
+    padding: 1rem;
+}
+
+/* Enhancing Slider Labels */
+.taipy-slider {
+    margin-bottom: 1.5rem;
+}
+
+/* Button Grid */
+.taipy-button {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.taipy-button:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Reuse existing classes */
+.selector-container {
+    /* No longer needed in new layout but good to keep or remove */
+    display: none;
+}
+
+/* Matrix display style */
+.matrix-block {
+    font-family: 'Courier New', monospace;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+    border-radius: 6px;
+    margin-top: 0.5rem;
+    display: inline-block;
+    white-space: pre;
+}
+
+/* Taipy specifics override */
+.taipy-selector {
+    width: 100%;
+}
+
+.taipy-chart {
+    height: 600px !important;
+    /* Larger for single view */
+}
