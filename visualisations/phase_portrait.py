@@ -7,8 +7,8 @@ import plotly.figure_factory as ff
 class PhasePortrait:
     def __init__(self, LS:ls, xlim:float, ylim:float, title="Phase Portrait", xmin:float=None, ymin:float=None, normalize_vectors=True):
         self.ls = LS
-        self.A = self.ls.get_matrix()
-        self.initial_conditions = self.ls.get_initial_conditions()
+        self.A = np.array(self.ls.get_matrix())
+        self.initial_conditions = np.array(self.ls.get_initial_conditions())
         self.xlim = xlim
         self.ylim = ylim
         self.xmin = xmin if xmin is not None else -xlim
@@ -145,3 +145,6 @@ class PhasePortrait:
         fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor='LightPink')
 
         return fig
+    
+    def get_matrix_numpy(self):
+        return np.array(self.A)
