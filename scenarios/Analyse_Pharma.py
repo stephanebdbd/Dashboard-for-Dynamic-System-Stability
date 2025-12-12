@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from linear_system import LinearSystem
+from ..linear_system import LinearSystem
 
 
 """
@@ -95,7 +95,22 @@ class ModelePharma:
     def solve_linear_system(self):
         return self.LS.get_solution()
     
+    def showData(self):
+        print("matrice:", self.LS.get_matrix())
+        print(' ')
+        print("trace:", self.LS.getTrace())
+        print(' ')
+        print("det:", self.LS.getDeterminant())
+        print('')
+        print('spectre:', self.LS.getValeurs_propres())
+        print('')
+        print('vect propre:', self.LS.getVecteurs_propres())
+        print('')
+        print('stability:', self.get_stability())
+        print('')
+        print("point d'eq stability:", self.get_PointEquilibre_stability() )
 
+    
 if __name__ == '__main__':
     const_transfert_comp1_vers_comp2 = float(input("Entrez taux de transfert Comp1 (sang) -> comp 2 (tissus)  :  "))
     const_transfert_comp2_vers_comp1 = float(input("Entrez taux de transfert Comp2 (sang) -> comp 1 (tissus)  :  "))
@@ -104,27 +119,10 @@ if __name__ == '__main__':
 
     Model = ModelePharma(const_transfert_comp1_vers_comp2, const_transfert_comp2_vers_comp1, const_elimination_comp1)
 
-    #print(Model.showData())
+    print(Model.showData())
 
     #voir solutions analytique
     sol = Model.solve_linear_system()
     for eq in sol:
-        print(eq)
-    
-"""
-    def showData(self):
-       print("matrice:",self.matriceA)
-       print(' ')
-       print("trace:",self.getTrace())
-       print(' ')
-       print("det:",self.getDeterminant() )
-       print('')
-       print('spectre:', self.getValeurs_propres())
-       print('')
-       print('vect propre:', self.getVecteurs_propres() )
-       print('')
-       print('stability:', self.get_stability())
-       print('')
-       print("point d'eq stability:", self.get_PointEquilibre_stability() )
-"""            
+        print(eq)         
     

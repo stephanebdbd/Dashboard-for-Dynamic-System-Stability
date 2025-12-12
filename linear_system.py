@@ -63,13 +63,16 @@ class LinearSystem:
         return self.solution
 
     def getTrace(self):
-        return float(self.A.trace())
+        return self.A.trace()
     
     def getDeterminant(self):
-        return float(self.A.det())
+        return self.A.det()
 
     def getValeurs_propres(self):
         return np.linalg.eigvals(self.A_num)
     
     def getVecteurs_propres(self):
         return np.linalg.eig(self.A_num)[1]
+    
+    def get_matrix(self):
+        return self.A

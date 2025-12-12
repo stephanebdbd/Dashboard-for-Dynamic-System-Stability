@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from linear_system import LinearSystem
+from ..linear_system import LinearSystem
 
 
 """
@@ -101,6 +101,20 @@ class EpidemicModel:
 
         return self.point_eq_stability
     
+    def showData(self):
+        print("matrice:", self.LS.get_matrix())
+        print(' ')
+        print("trace:", self.LS.getTrace())
+        print(' ')
+        print("det:", self.LS.getDeterminant())
+        print('')
+        print('spectre:', self.LS.getValeurs_propres())
+        print('')
+        print('vect propre:', self.LS.getVecteurs_propres())
+        print('')
+        print('stability:', self.get_stability())
+        print('')
+        print("point d'eq stability:", self.get_PointEquilibre_stability() )
 
 
    #RESOUDRE LE SYSTEME LINEAIRE SUR BASE DES COND INIT [1,1]
@@ -119,30 +133,9 @@ if __name__ == "__main__":
 
     ModelEpi = EpidemicModel(disparition_v1, disparition_v2, importation_v2_vers_v1, importation_v1_vers_v2)
 
-    #ModelEpi.showData()
+    ModelEpi.showData()
     
     #voir solutions analytique
     sol = ModelEpi.solve_linear_system()
     for eq in sol:
         print(eq)
-
-
-
-       
-
-    """
-    def showData(self):
-       print("matrice:",self.matriceA)
-       print(' ')
-       print("trace:",self.getTrace())
-       print(' ')
-       print("det:",self.getDeterminant() )
-       print('')
-       print('spectre:', self.getValeurs_propres())
-       print('')
-       print('vect propre:', self.getVecteurs_propres() )
-       print('')
-       print('stability:', self.get_stability())
-       print('')
-       print("point d'eq stability:", self.get_PointEquilibre_stability() )
-    """

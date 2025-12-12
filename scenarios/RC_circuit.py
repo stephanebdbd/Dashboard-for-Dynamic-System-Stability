@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from linear_system import LinearSystem
+from ..linear_system import LinearSystem
 
 
 """
@@ -110,6 +110,21 @@ class CircuitRC:
     #RESOUDRE LE SYSTEME LINEAIRE SUR BASE DES COND INIT [1,1]
     def solve_linear_system(self):
         return self.LS.get_solution()
+    
+    def showData(self):
+        print("matrice:", self.LS.get_matrix())
+        print(' ')
+        print("trace:", self.LS.getTrace())
+        print(' ')
+        print("det:", self.LS.getDeterminant())
+        print('')
+        print('spectre:', self.LS.getValeurs_propres())
+        print('')
+        print('vect propre:', self.LS.getVecteurs_propres())
+        print('')
+        print('stability:', self.get_stability())
+        print('')
+        print("point d'eq stability:", self.get_PointEquilibre_stability() )
             
 
 if __name__ == "__main__":
@@ -127,21 +142,3 @@ if __name__ == "__main__":
     sol = circuitRc.solve_linear_system()
     for eq in sol:
         print(eq)
-
-    
-"""
-    def showData(self):
-       print("matrice:",self.matriceA)
-       print(' ')
-       print("trace:",self.getTrace())
-       print(' ')
-       print("det:",self.getDeterminant() )
-       print('')
-       print('spectre:', self.getValeurs_propres())
-       print('')
-       print('vect propre:', self.getVecteurs_propres() )
-       print('')
-       print('stability:', self.get_stability())
-       print('')
-       print("point d'eq stability:", self.get_PointEquilibre_stability() )
-"""    
