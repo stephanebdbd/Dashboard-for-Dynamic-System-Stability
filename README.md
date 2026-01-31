@@ -1,81 +1,94 @@
-# Visualizing Stability: Educational Dashboard
+# Dynamic System Stability Dashboard
 
-Ce projet est un tableau de bord éducatif interactif conçu pour visualiser la stabilité des systèmes dynamiques. Il utilise **Python** et **Taipy** pour l'interface utilisateur, et **Plotly** pour les visualisations interactives.
+This project is an interactive educational dashboard designed to visualize the stability of dynamic systems. It leverages **Python** and **Taipy** for the user interface, and **Plotly** for interactive visualizations.
 
-## Scénarios Modélisés
+## Modeled Scenarios
 
-Le tableau de bord permet d'explorer trois scénarios physiques différents :
+The dashboard allows for the exploration of three different physical scenarios:
 
-1.  **Pharmacocinétique (Pharma)** : Modèle à deux compartiments montrant l'évolution de la concentration d'un médicament dans le sang et les tissus.
-2.  **Flux Épidémique (Epidemic)** : Modélisation des flux de populations entre deux villes.
-3.  **Circuit RC** : Comportement des tensions dans un circuit électrique avec résistances et condensateurs.
+1.  **Pharmacokinetics (Pharma)**: A two-compartment model showing the evolution of drug concentration in blood and tissues.
+2.  **Epidemic Flux (Epidemic)**: Modeling of population fluxes between two cities.
+3.  **RC Circuit**: Voltage behavior in an electrical circuit with resistors and capacitors.
 
-## Fonctionnalités
+## Features
 
-*   **Portrait de Phase** : Visualisation des trajectoires du système en fonction des conditions initiales, avec vecteurs de flux et isoclines.
-*   **Fonction de Lyapunov** : Visualisation 3D de la fonction de Lyapunov associée pour analyser la stabilité.
-*   **Paramètres Interactifs** : Ajustement en temps réel des constantes du système via des curseurs.
-*   **Concepts Théoriques** : Panneau latéral expliquant les notions clés (valeurs propres, points d'équilibre, stabilité).
+* **Phase Portrait**: Visualization of system trajectories based on initial conditions, including flow vectors and isoclines.
+* **Lyapunov Function**: 3D visualization of the associated Lyapunov function to analyze stability.
+* **Interactive Parameters**: Real-time adjustment of system constants via sliders.
+* **Theoretical Concepts**: Side panel explaining key concepts (eigenvalues, equilibrium points, stability).
 
 ---
 
 ## Installation
 
-Suivez ces étapes pour installer et exécuter le projet sur votre machine.
+Follow these steps to install and run the project on your machine.
 
-### Prérequis
+### Prerequisites
 
-*   **Python 3.8** ou supérieur installé.
+* **Python 3.8** or higher installed.
 
-### Étape 1 : Cloner ou télécharger le projet
+### Step 1: Clone or download the project
 
-Assurez-vous d'avoir les fichiers du projet dans un répertoire local.
+Ensure you have the project files in a local directory.
 
-### Étape 2 : Créer un environnement virtuel (Recommandé)
+### Step 2: Create a virtual environment (Recommended)
 
-Il est conseillé d'utiliser un environnement virtuel pour isoler les dépendances du projet.
+It is recommended to use a virtual environment to isolate project dependencies.
 
-**Mac/Linux :**
+**Mac/Linux:**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+
 ```
 
-**Windows :**
+**Windows:**
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
+
 ```
 
-### Étape 3 : Installer les dépendances
+### Step 3: Install dependencies
 
-Installez toutes les bibliothèques nécessaires listées dans `requirements.txt` :
+Install all necessary libraries listed in `requirements.txt`:
 
 ```bash
 pip install -r requirements.txt
+
 ```
 
-*Si le fichier `requirements.txt` est manquant, installez manuellement les paquets suivants :*
+*If the `requirements.txt` file is missing, manually install the following packages:*
+
 ```bash
 pip install taipy numpy scipy matplotlib plotly sympy
+
 ```
 
 ---
 
-## Utilisation
+## Usage
 
-Pour lancer le tableau de bord, exécutez le fichier principal `dashb.py` :
+To launch the dashboard, execute the main file `dashb.py`:
 
 ```bash
 python3 dashb.py
+
 ```
 
-Le serveur Taipy démarrera et l'application sera accessible dans votre navigateur (généralement à l'adresse `http://127.0.0.1:5000` ou un autre port indiqué dans le terminal).
+The Taipy server will start, and the application will be accessible in your browser (usually at `http://127.0.0.1:5000` or another port indicated in the terminal).
 
-## Structure du Projet
+## Project Structure
 
-*   `dashb.py` : Point d'entrée de l'application (Interface et Logique principale).
-*   `scenarios/` : Dossier contenant les classes de modélisation mathématique (`Analyse_Pharma.py`, `Epidemic_flux.py`, `RC_circuit.py`).
-*   `visualisations/` : Dossier contenant les classes de génération des graphiques (`phase_portrait.py`, `lyapunov.py`).
-*   `linear_system.py` : Moteur de résolution des systèmes linéaires différentiels.
-*   `concepts_modsim.md` : Fichier Markdown contenant les définitions théoriques affichées dans l'application.
+* `dashb.py`: Application entry point (Interface and Main Logic).
+* `scenarios/`: Folder containing mathematical modeling classes (`Analyse_Pharma.py`, `Epidemic_flux.py`, `RC_circuit.py`).
+* `visualisations/`: Folder containing graph generation classes (`phase_portrait.py`, `lyapunov.py`).
+* `linear_system.py`: Solver engine for linear differential systems.
+* `concepts_modsim.md`: Markdown file containing the theoretical definitions displayed in the application.
+
+## Authors
+
+* Chris BADI BUDU
+* Pietro NARCISI
+* Nicolas NGANDO NGENA
